@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motivational Chat💭</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #dbeafe, #f1f5f9);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app {
+    background: white;
+    padding: 30px;
+    width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+
+  h2 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  #message {
+    font-size: 16px;
+    color: #444;
+    margin: 20px 0;
+    min-height: 80px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .btn {
+    border: none;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+  }
+
+  .love {
+    background: #ffc0cb;
+    color: #222;
+  }
+
+  .study {
+    background: #b9fbc0;
+    color: #222;
+  }
+
+  .exit {
+    background: #fde2e4;
+    color: #333;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  #nameInput {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  #startBtn {
+    background: #93c5fd;
+    border: none;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+
+  #startBtn:hover {
+    transform: scale(1.05);
+    background: #60a5fa;
+    color: white;
+  }
+
+  footer {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h2>Motivational Chat BY WILLY💬</h2>
+
+  <!-- Step 1: Ask Name -->
+  <div id="nameSection">
+    <p id="askName">👋 What's your name?</p>
+    <input type="text" id="nameInput" placeholder="Enter your name..." />
+    <br />
+    <button id="startBtn" onclick="startApp()">Start ✨</button>
+  </div>
+
+  <!-- Step 2: Show Quotes -->
+  <div id="mainSection" class="hidden">
+    <div id="message">Hi there! 💡 Click a button below for inspiration.</div>
+    <button class="btn love" onclick="showLoveAdvice()">💌 Love Advice</button>
+    <button class="btn study" onclick="showStudyMotivation()">📚 Study Motivation</button>
+    <button class="btn exit" onclick="exitApp()">✖ Exit</button>
+    <footer>Stay positive and keep shining 🌟</footer>
+  </div>
+</div>
+
+<script>
+  const loveQuotes = [
+    "A healthy love helps you grow, not doubt yourself. 💖",
+    "The one who truly cares will never make you beg for time or attention. 💕",
+    "Love isn’t about possession, it’s about appreciation. 🌹",
+    "Find someone who feels like peace, not confusion. 🌙",
+    "You deserve someone who chooses you every day. ❤️"
+  ];
+
+  const studyQuotes = [
+    "Study hard, not to show off, but to improve yourself. 📘",
+    "Small progress every day adds up to big results. 💪",
+    "Discipline beats motivation — stay consistent. ⚡",
+    "You don’t have to be perfect, just better than yesterday. 🌱",
+    "Push yourself, because no one else is going to do it for you. 🚀"
+  ];
+
+  let userName = "";
+  const messageEl = document.getElementById("message");
+
+  function typeEffect(text) {
+    messageEl.innerHTML = "";
+    let i = 0;
+    const speed = 40;
+    function typing() {
+      if (i < text.length) {
+        messageEl.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, speed);
+      }
+    }
+    typing();
+  }
+
+  function startApp() {
+    const nameValue = document.getElementById("nameInput").value.trim();
+    if (nameValue === "") {
+      alert("Please enter your name first 😊");
+      return;
+    }
+    userName = nameValue;
+    document.getElementById("nameSection").classList.add("hidden");
+    document.getElementById("mainSection").classList.remove("hidden");
+    typeEffect(`Welcome, ${userName}! 💬 Let's start your motivation journey!`);
+  }
+
+  function showLoveAdvice() {
+    const random = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+    typeEffect(`${userName}, ${random}`);
+  }
+
+  function showStudyMotivation() {
+    const random = studyQuotes[Math.floor(Math.random() * studyQuotes.length)];
+    typeEffect(`${userName}, ${random}`);
+  }
+
+  function exitApp() {
+    typeEffect(`Goodbye ${userName}! 👋 Stay positive and keep going!`);
+    setTimeout(() => {
+      messageEl.innerHTML = `Hi ${userName}! 💡 Click a button below for inspiration.`;
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
